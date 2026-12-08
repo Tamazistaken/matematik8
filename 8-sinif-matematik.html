@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8. Sınıf Matematik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1d2233;
+    --muted: #667085;
+    --line: #e4e7ef;
+    --ok: #16a34a;
+    --ok-bg: #dcfce7;
+    --bad: #dc2626;
+    --bad-bg: #fee2e2;
+    --accent: #4f46e5;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1220;
+      --card: #181c2e;
+      --text: #eef0f7;
+      --muted: #9aa3b8;
+      --line: #2a3048;
+      --ok-bg: #12351f;
+      --bad-bg: #3b1616;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    max-width: 960px; margin: 0 auto; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .logo { font-weight: 800; font-size: 1.15rem; text-decoration: none; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .pill {
+    font-size: .85rem; font-weight: 700; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* Ana sayfa */
+  .hero h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 6px; line-height: 1.2; }
+  .hero p { color: var(--muted); margin: 0 0 18px; }
+  .progress { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 26px; }
+  .progress div { height: 100%; background: var(--accent); width: 0; transition: width .4s; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .topic-card {
+    display: block; text-decoration: none; color: var(--text);
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px;
+    border-top: 5px solid var(--c);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .topic-card .num { font-size: .8rem; font-weight: 800; color: var(--c); }
+  .topic-card h3 { margin: 4px 0 6px; font-size: 1.1rem; }
+  .topic-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .badge { display: inline-block; margin-top: 10px; font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+  .badge.done { background: var(--ok-bg); color: var(--ok); }
+
+  /* Konu sayfası */
+  .back { display: inline-block; margin-bottom: 14px; color: var(--muted); text-decoration: none; font-weight: 700; }
+  .back:hover { color: var(--text); }
+  .topic-head { border-left: 6px solid var(--c); padding-left: 14px; margin-bottom: 22px; }
+  .topic-head h1 { margin: 0; font-size: clamp(1.5rem, 4.5vw, 2.1rem); line-height: 1.2; }
+  .topic-head p { margin: 6px 0 0; color: var(--muted); }
+  section.box {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  }
+  section.box h2 { margin: 0 0 12px; font-size: 1.15rem; }
+  .rule {
+    background: var(--bg); border-left: 4px solid var(--c);
+    border-radius: 10px; padding: 10px 14px; margin: 8px 0;
+    overflow-x: auto;
+  }
+  .example { border: 1px dashed var(--line); border-radius: 12px; padding: 14px; margin: 10px 0; }
+  .example .q { font-weight: 700; }
+  .btn {
+    font: inherit; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    padding: 8px 14px; border-radius: 10px; margin-top: 8px;
+  }
+  .btn:hover { border-color: var(--c, var(--accent)); }
+  .btn.primary { background: var(--c, var(--accent)); color: #fff; border-color: transparent; }
+  .steps { margin: 10px 0 0; padding-left: 20px; display: none; }
+  .steps.open { display: block; }
+  .steps li { margin: 4px 0; }
+
+  /* Test */
+  .question { margin-bottom: 18px; }
+  .question .q { font-weight: 700; margin-bottom: 8px; }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    text-align: left; font: inherit; cursor: pointer;
+    background: var(--bg); color: var(--text);
+    border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--c); }
+  .opt.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+  .opt:disabled { cursor: default; }
+  .why { display: none; margin-top: 8px; font-size: .93rem; color: var(--muted); }
+  .why.show { display: block; }
+  .score { font-weight: 800; font-size: 1.05rem; margin-top: 6px; }
+  .nav-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .nav-row a { text-decoration: none; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 20px 16px 40px; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="#" class="logo">8. Sınıf <span>Matematik</span></a>
+    <span class="pill" id="overall">0 / 12 tamamlandı</span>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>LGS'ye hazırlık için konu anlatımı ve mini testler</footer>
+
+<script>
+const TOPICS = [
+  {
+    id: "carpanlar", title: "Çarpanlar ve Katlar", color: "#4f46e5",
+    summary: "Asal çarpanlara ayırma, EBOB ve EKOK.",
+    intro: "Bir sayıyı asal sayıların çarpımı şeklinde yazmaya asal çarpanlara ayırma denir. İki sayının ortak bölenlerinin en büyüğüne EBOB, ortak katlarının en küçüğüne EKOK denir.",
+    rules: [
+      "$36 = 2^2 \\cdot 3^2$ (asal çarpanlara ayrılmış hali)",
+      "$\\text{EBOB}(a,b) \\cdot \\text{EKOK}(a,b) = a \\cdot b$",
+      "Parçalama, eşit gruplara ayırma → EBOB. Ortak zaman, buluşma → EKOK."
+    ],
+    examples: [
+      { q: "12 ve 18 sayılarının EBOB ve EKOK'unu bulunuz.",
+        steps: ["$12 = 2^2 \\cdot 3$, $\\; 18 = 2 \\cdot 3^2$",
+                "EBOB: ortak asal çarpanların en küçük üslüleri → $2 \\cdot 3 = 6$",
+                "EKOK: tüm asal çarpanların en büyük üslüleri → $2^2 \\cdot 3^2 = 36$"] },
+      { q: "24 cm × 36 cm boyutundaki bir duvar, boşluk kalmadan en büyük kare fayanslarla döşenecek. Kaç fayans gerekir?",
+        steps: ["Karenin kenarı EBOB(24, 36) = 12 cm olur.",
+                "Kısa kenara $24 \\div 12 = 2$, uzun kenara $36 \\div 12 = 3$ fayans sığar.",
+                "Toplam $2 \\cdot 3 = 6$ fayans."] }
+    ],
+    quiz: [
+      { q: "60 sayısının asal çarpanları hangileridir?", options: ["2, 3, 5", "2, 3, 10", "4, 3, 5", "2, 5, 6"], a: 0, why: "$60 = 2^2 \\cdot 3 \\cdot 5$ olduğundan asal çarpanları 2, 3 ve 5'tir." },
+      { q: "EBOB(16, 24) kaçtır?", options: ["4", "6", "8", "12"], a: 2, why: "$16 = 2^4$, $24 = 2^3 \\cdot 3$ → ortak kısım $2^3 = 8$." },
+      { q: "İki sayının EBOB'u 4, EKOK'u 48'dir. Sayılardan biri 12 ise diğeri kaçtır?", options: ["8", "16", "20", "24"], a: 1, why: "$4 \\cdot 48 = 12 \\cdot x$ → $x = 192 \\div 12 = 16$." }
+    ]
+  },
+  {
+    id: "uslu", title: "Üslü İfadeler", color: "#0ea5e9",
+    summary: "Üs kuralları, negatif üs, bilimsel gösterim.",
+    intro: "$a^n$ ifadesi, $a$ sayısının $n$ kez kendisiyle çarpımıdır. Üslü ifadelerle işlem yaparken tabanlar aynıysa üsler üzerinden işlem yapılır.",
+    rules: [
+      "$a^m \\cdot a^n = a^{m+n}$ $\\quad$ $\\dfrac{a^m}{a^n} = a^{m-n}$ $\\quad$ $(a^m)^n = a^{m \\cdot n}$",
+      "$a^0 = 1 \\; (a \\neq 0)$ $\\quad$ $a^{-n} = \\dfrac{1}{a^n}$",
+      "Bilimsel gösterim: $a \\cdot 10^n$, burada $1 \\le |a| < 10$"
+    ],
+    examples: [
+      { q: "$2^3 \\cdot 2^4$ işleminin sonucu kaçtır?",
+        steps: ["Tabanlar aynı, üsler toplanır: $2^{3+4} = 2^7$", "$2^7 = 128$"] },
+      { q: "0,00045 sayısını bilimsel gösterimle yazınız.",
+        steps: ["Virgülü, 1 ile 10 arasında bir sayı elde edene kadar sağa kaydırırız: 4,5", "Virgül 4 basamak sağa kaydı → $10^{-4}$", "Sonuç: $4{,}5 \\cdot 10^{-4}$"] }
+    ],
+    quiz: [
+      { q: "$(-2)^4$ kaçtır?", options: ["-16", "-8", "8", "16"], a: 3, why: "Negatif sayının çift kuvveti pozitiftir: $(-2)^4 = 16$." },
+      { q: "$3^{-2}$ ifadesinin değeri nedir?", options: ["-9", "-6", "$\\frac{1}{9}$", "$\\frac{1}{6}$"], a: 2, why: "$3^{-2} = \\dfrac{1}{3^2} = \\dfrac{1}{9}$" },
+      { q: "72 000 sayısının bilimsel gösterimi hangisidir?", options: ["$72 \\cdot 10^3$", "$7{,}2 \\cdot 10^4$", "$0{,}72 \\cdot 10^5$", "$7{,}2 \\cdot 10^3$"], a: 1, why: "$1 \\le 7{,}2 < 10$ ve virgül 4 basamak sola kaydı: $7{,}2 \\cdot 10^4$." }
+    ]
+  },
+  {
+    id: "karekok", title: "Kareköklü İfadeler", color: "#14b8a6",
+    summary: "Kök dışına çıkarma, çarpma, toplama.",
+    intro: "Karesi $a$ olan pozitif sayıya $a$'nın karekökü denir ve $\\sqrt{a}$ ile gösterilir. Tam kare olmayan sayılar $a\\sqrt{b}$ biçiminde sadeleştirilir.",
+    rules: [
+      "$\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}$ $\\quad$ $\\sqrt{a^2 \\cdot b} = a\\sqrt{b}$",
+      "Toplama/çıkarma sadece kök içleri aynıysa: $a\\sqrt{x} + b\\sqrt{x} = (a+b)\\sqrt{x}$",
+      "Tahmin: $\\sqrt{45}$ için $36 < 45 < 49$ → $6 < \\sqrt{45} < 7$"
+    ],
+    examples: [
+      { q: "$\\sqrt{72}$ ifadesini $a\\sqrt{b}$ biçiminde yazınız.",
+        steps: ["72'yi tam kare ile çarpım halinde yaz: $72 = 36 \\cdot 2$", "$\\sqrt{36 \\cdot 2} = 6\\sqrt{2}$"] },
+      { q: "$\\sqrt{12} + \\sqrt{27}$ işleminin sonucu nedir?",
+        steps: ["$\\sqrt{12} = 2\\sqrt{3}$, $\\sqrt{27} = 3\\sqrt{3}$", "Kök içleri aynı: $2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}$"] }
+    ],
+    quiz: [
+      { q: "$\\sqrt{50}$ ifadesinin eşiti hangisidir?", options: ["$2\\sqrt{5}$", "$5\\sqrt{2}$", "$10\\sqrt{5}$", "$25\\sqrt{2}$"], a: 1, why: "$50 = 25 \\cdot 2$ → $\\sqrt{50} = 5\\sqrt{2}$" },
+      { q: "$\\sqrt{2} \\cdot \\sqrt{8}$ kaçtır?", options: ["4", "$2\\sqrt{2}$", "8", "16"], a: 0, why: "$\\sqrt{2 \\cdot 8} = \\sqrt{16} = 4$" },
+      { q: "$\\sqrt{45}$ hangi iki ardışık tam sayı arasındadır?", options: ["5 ile 6", "6 ile 7", "7 ile 8", "4 ile 5"], a: 1, why: "$36 < 45 < 49$ olduğundan $6 < \\sqrt{45} < 7$." }
+    ]
+  },
+  {
+    id: "veri", title: "Veri Analizi", color: "#f59e0b",
+    summary: "Çizgi, sütun ve daire grafikleri.",
+    intro: "Veriler farklı grafiklerle gösterilir. Zamana bağlı değişim için çizgi grafiği, karşılaştırma için sütun grafiği, bütünün parçalarını göstermek için daire grafiği uygundur.",
+    rules: [
+      "Daire grafiğinde merkez açı: $\\dfrac{\\text{değer}}{\\text{toplam}} \\cdot 360^\\circ$",
+      "Tüm dilimlerin açıları toplamı $360^\\circ$'dir."
+    ],
+    examples: [
+      { q: "40 kişilik bir sınıfta 10 öğrenci basketbolu seviyor. Daire grafiğinde bu dilimin açısı kaç derecedir?",
+        steps: ["Oran: $\\dfrac{10}{40} = \\dfrac{1}{4}$", "Açı: $\\dfrac{1}{4} \\cdot 360^\\circ = 90^\\circ$"] },
+      { q: "36 kişilik bir grupta bir dilimin açısı $120^\\circ$ ise bu dilimde kaç kişi vardır?",
+        steps: ["Oran: $\\dfrac{120}{360} = \\dfrac{1}{3}$", "Kişi sayısı: $36 \\cdot \\dfrac{1}{3} = 12$"] }
+    ],
+    quiz: [
+      { q: "60 kişilik bir ankette 15 kişi futbolu seçmiştir. Daire grafiğinde futbolun açısı kaçtır?", options: ["$45^\\circ$", "$60^\\circ$", "$90^\\circ$", "$120^\\circ$"], a: 2, why: "$\\dfrac{15}{60} \\cdot 360^\\circ = 90^\\circ$" },
+      { q: "Bir şehrin aylara göre sıcaklık değişimini göstermek için en uygun grafik hangisidir?", options: ["Daire grafiği", "Çizgi grafiği", "Sıklık tablosu", "Hiçbiri"], a: 1, why: "Zamana bağlı değişim çizgi grafiğiyle en iyi gösterilir." },
+      { q: "Daire grafiğinde bir dilim $72^\\circ$ ise bütünün yüzde kaçıdır?", options: ["%15", "%20", "%25", "%72"], a: 1, why: "$\\dfrac{72}{360} = \\dfrac{1}{5} = \\%20$" }
+    ]
+  },
+  {
+    id: "olasilik", title: "Basit Olayların Olasılığı", color: "#ec4899",
+    summary: "Olası durumlar, eşit şans, olasılık hesabı.",
+    intro: "Bir olayın olasılığı, istenen durum sayısının tüm olası durumların sayısına oranıdır. Olasılık değeri her zaman 0 ile 1 arasındadır.",
+    rules: [
+      "$P(A) = \\dfrac{\\text{istenen durum sayısı}}{\\text{tüm durumların sayısı}}$",
+      "$0 \\le P(A) \\le 1$ $\\quad$ İmkânsız olay: 0, kesin olay: 1",
+      "$P(A \\text{ olmaması}) = 1 - P(A)$"
+    ],
+    examples: [
+      { q: "Bir zar atıldığında çift sayı gelme olasılığı nedir?",
+        steps: ["Tüm durumlar: 1, 2, 3, 4, 5, 6 → 6 durum", "İstenen: 2, 4, 6 → 3 durum", "$P = \\dfrac{3}{6} = \\dfrac{1}{2}$"] },
+      { q: "Bir torbada 3 kırmızı, 5 mavi top var. Rastgele çekilen topun kırmızı olma olasılığı nedir?",
+        steps: ["Toplam top: $3 + 5 = 8$", "$P(\\text{kırmızı}) = \\dfrac{3}{8}$"] }
+    ],
+    quiz: [
+      { q: "Bir zar atıldığında 4'ten büyük sayı gelme olasılığı nedir?", options: ["$\\frac{1}{6}$", "$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$"], a: 1, why: "4'ten büyük: 5 ve 6 → $\\dfrac{2}{6} = \\dfrac{1}{3}$" },
+      { q: "Kesin olayın olasılığı kaçtır?", options: ["0", "0,5", "1", "100"], a: 2, why: "Kesin olay mutlaka gerçekleşir, olasılığı 1'dir." },
+      { q: "Torbada 2 kırmızı, 4 sarı, 6 yeşil top var. Çekilen topun sarı OLMAMA olasılığı nedir?", options: ["$\\frac{1}{3}$", "$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{3}{4}$"], a: 2, why: "Sarı olmayan: $2 + 6 = 8$, toplam 12 → $\\dfrac{8}{12} = \\dfrac{2}{3}$" }
+    ]
+  },
+  {
+    id: "cebir", title: "Cebirsel İfadeler ve Özdeşlikler", color: "#8b5cf6",
+    summary: "Çarpma, özdeşlikler, çarpanlara ayırma.",
+    intro: "Özdeşlikler, değişkenin her değeri için doğru olan eşitliklerdir. Hem hızlı hesap yapmak hem de ifadeleri çarpanlarına ayırmak için kullanılır.",
+    rules: [
+      "$(a+b)^2 = a^2 + 2ab + b^2$",
+      "$(a-b)^2 = a^2 - 2ab + b^2$",
+      "$a^2 - b^2 = (a-b)(a+b)$ $\\quad$ (iki kare farkı)"
+    ],
+    examples: [
+      { q: "$(x+3)^2$ ifadesini açınız.",
+        steps: ["$a = x$, $b = 3$ alınır.", "$x^2 + 2 \\cdot x \\cdot 3 + 3^2 = x^2 + 6x + 9$"] },
+      { q: "$101^2 - 99^2$ işlemini kısa yoldan yapınız.",
+        steps: ["İki kare farkı: $(101 - 99)(101 + 99)$", "$2 \\cdot 200 = 400$"] }
+    ],
+    quiz: [
+      { q: "$(x-5)^2$ ifadesinin açılımı hangisidir?", options: ["$x^2 - 25$", "$x^2 - 10x + 25$", "$x^2 + 10x + 25$", "$x^2 - 5x + 25$"], a: 1, why: "$x^2 - 2 \\cdot x \\cdot 5 + 25 = x^2 - 10x + 25$" },
+      { q: "$x^2 - 49$ ifadesinin çarpanlarına ayrılmış hali hangisidir?", options: ["$(x-7)^2$", "$(x-7)(x+7)$", "$(x+7)^2$", "$(x-49)(x+1)$"], a: 1, why: "İki kare farkı: $x^2 - 7^2 = (x-7)(x+7)$" },
+      { q: "$2x(x+3)$ ifadesinin eşiti hangisidir?", options: ["$2x^2 + 3$", "$2x^2 + 6x$", "$2x + 6$", "$x^2 + 6x$"], a: 1, why: "$2x \\cdot x + 2x \\cdot 3 = 2x^2 + 6x$" }
+    ]
+  },
+  {
+    id: "denklem", title: "Doğrusal Denklemler", color: "#22c55e",
+    summary: "Denklem çözme, eğim, doğru grafiği.",
+    intro: "Birinci dereceden bir bilinmeyenli denklemler $ax + b = c$ biçimindedir. $y = mx + n$ doğrusunda $m$ eğimi, $n$ ise doğrunun $y$ eksenini kestiği noktayı gösterir.",
+    rules: [
+      "Eşitliğin iki tarafına aynı işlem yapılır, eşitlik bozulmaz.",
+      "Eğim: $m = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{y_2 - y_1}{x_2 - x_1}$",
+      "$y = mx + n$ → $x$ eksenini kestiği yer için $y = 0$ yazılır."
+    ],
+    examples: [
+      { q: "$3x - 7 = 11$ denklemini çözünüz.",
+        steps: ["İki tarafa 7 ekle: $3x = 18$", "İki tarafı 3'e böl: $x = 6$"] },
+      { q: "$(1, 2)$ ve $(3, 8)$ noktalarından geçen doğrunun eğimi kaçtır?",
+        steps: ["$\\Delta y = 8 - 2 = 6$, $\\; \\Delta x = 3 - 1 = 2$", "$m = \\dfrac{6}{2} = 3$"] }
+    ],
+    quiz: [
+      { q: "$2(x + 4) = 18$ ise $x$ kaçtır?", options: ["4", "5", "7", "9"], a: 1, why: "$2x + 8 = 18$ → $2x = 10$ → $x = 5$" },
+      { q: "$y = -2x + 5$ doğrusunun eğimi kaçtır?", options: ["-2", "2", "5", "-5"], a: 0, why: "$y = mx + n$ biçiminde $m = -2$'dir." },
+      { q: "$y = 3x - 6$ doğrusu $x$ eksenini hangi noktada keser?", options: ["(0, -6)", "(-2, 0)", "(2, 0)", "(6, 0)"], a: 2, why: "$y = 0$ → $3x - 6 = 0$ → $x = 2$, nokta $(2, 0)$." }
+    ]
+  },
+  {
+    id: "esitsizlik", title: "Eşitsizlikler", color: "#ef4444",
+    summary: "Birinci dereceden eşitsizlikleri çözme.",
+    intro: "Eşitsizlikler $<, >, \\le, \\ge$ sembolleriyle yazılır. Çözümü denklem gibi yapılır, tek fark: negatif bir sayıyla çarpma veya bölmede eşitsizliğin yönü değişir.",
+    rules: [
+      "Negatif sayıyla çarp/böl → yön döner: $-x > 3 \\Rightarrow x < -3$",
+      "$<$ ve $>$ sayı doğrusunda içi boş daire, $\\le$ ve $\\ge$ içi dolu daire ile gösterilir."
+    ],
+    examples: [
+      { q: "$2x + 3 < 11$ eşitsizliğini çözünüz.",
+        steps: ["İki taraftan 3 çıkar: $2x < 8$", "2'ye böl (pozitif, yön değişmez): $x < 4$"] },
+      { q: "$-3x \\ge 12$ eşitsizliğini çözünüz.",
+        steps: ["İki tarafı $-3$'e böl.", "Negatif sayıya böldüğümüz için yön döner: $x \\le -4$"] }
+    ],
+    quiz: [
+      { q: "$x - 5 > 2$ eşitsizliğinin çözümü nedir?", options: ["$x > 3$", "$x > 7$", "$x < 7$", "$x > -3$"], a: 1, why: "İki tarafa 5 ekle: $x > 7$" },
+      { q: "$-2x < 8$ eşitsizliğinin çözümü nedir?", options: ["$x < -4$", "$x > -4$", "$x < 4$", "$x > 4$"], a: 1, why: "$-2$'ye bölünce yön döner: $x > -4$" },
+      { q: "$3x + 1 \\le 10$ eşitsizliğini sağlayan en büyük tam sayı kaçtır?", options: ["2", "3", "4", "9"], a: 1, why: "$3x \\le 9$ → $x \\le 3$, en büyük tam sayı 3." }
+    ]
+  },
+  {
+    id: "ucgenler", title: "Üçgenler", color: "#f97316",
+    summary: "Açılar, üçgen eşitsizliği, Pisagor bağıntısı.",
+    intro: "Üçgenin iç açıları toplamı $180^\\circ$'dir. Dik üçgende dik kenarların kareleri toplamı hipotenüsün karesine eşittir (Pisagor bağıntısı).",
+    rules: [
+      "İç açılar: $A + B + C = 180^\\circ$",
+      "Pisagor: $a^2 + b^2 = c^2$ ($c$ hipotenüs)",
+      "Üçgen eşitsizliği: $|a - b| < c < a + b$"
+    ],
+    examples: [
+      { q: "Dik kenarları 6 cm ve 8 cm olan dik üçgenin hipotenüsü kaç cm'dir?",
+        steps: ["$c^2 = 6^2 + 8^2 = 36 + 64 = 100$", "$c = \\sqrt{100} = 10$ cm"] },
+      { q: "İki kenarı 5 ve 9 olan üçgenin üçüncü kenarı hangi aralıktadır?",
+        steps: ["$9 - 5 < c < 9 + 5$", "$4 < c < 14$"] }
+    ],
+    quiz: [
+      { q: "Bir üçgenin iki açısı $50^\\circ$ ve $70^\\circ$ ise üçüncü açısı kaçtır?", options: ["$50^\\circ$", "$60^\\circ$", "$70^\\circ$", "$80^\\circ$"], a: 1, why: "$180 - 50 - 70 = 60$" },
+      { q: "Hipotenüsü 13, bir dik kenarı 5 olan dik üçgenin diğer dik kenarı kaçtır?", options: ["8", "10", "12", "14"], a: 2, why: "$13^2 - 5^2 = 169 - 25 = 144$ → $\\sqrt{144} = 12$" },
+      { q: "Kenarları 3, 4 ve $x$ olan bir üçgende $x$ aşağıdakilerden hangisi olamaz?", options: ["2", "4", "6", "7"], a: 3, why: "$1 < x < 7$ olmalı. $x = 7$ aralığın dışında kalır." }
+    ]
+  },
+  {
+    id: "benzerlik", title: "Eşlik ve Benzerlik", color: "#06b6d4",
+    summary: "Eş ve benzer şekiller, benzerlik oranı.",
+    intro: "Karşılıklı açıları eşit ve kenarları orantılı şekillere benzer, hem şekli hem boyutu aynı olanlara eş denir. Eş şekillerde benzerlik oranı 1'dir.",
+    rules: [
+      "Benzerlik oranı: $k = \\dfrac{\\text{büyük şeklin kenarı}}{\\text{küçük şeklin kenarı}}$",
+      "Çevreler oranı $= k$, alanlar oranı $= k^2$"
+    ],
+    examples: [
+      { q: "Kenarları 3-4-5 ve 6-8-10 olan iki üçgen benzer midir? Benzerlik oranı kaçtır?",
+        steps: ["$\\dfrac{6}{3} = \\dfrac{8}{4} = \\dfrac{10}{5} = 2$", "Kenarlar orantılı, benzerdir. $k = 2$"] },
+      { q: "2 m'lik bir çubuğun gölgesi 3 m iken, aynı anda bir ağacın gölgesi 12 m'dir. Ağacın boyu kaç m'dir?",
+        steps: ["Güneş ışınları benzer üçgenler oluşturur: $\\dfrac{2}{3} = \\dfrac{h}{12}$", "$3h = 24$ → $h = 8$ m"] }
+    ],
+    quiz: [
+      { q: "Benzerlik oranı 3 olan iki üçgenden küçüğünün çevresi 12 cm ise büyüğünün çevresi kaçtır?", options: ["15 cm", "24 cm", "36 cm", "108 cm"], a: 2, why: "Çevreler oranı $= k$ → $12 \\cdot 3 = 36$ cm" },
+      { q: "Benzerlik oranı 2 olan iki şeklin alanları oranı kaçtır?", options: ["2", "4", "6", "8"], a: 1, why: "Alanlar oranı $k^2 = 2^2 = 4$" },
+      { q: "Eş iki üçgende benzerlik oranı kaçtır?", options: ["0", "1", "2", "Belirlenemez"], a: 1, why: "Eş şekillerde karşılık gelen kenarlar eşittir, oran 1'dir." }
+    ]
+  },
+  {
+    id: "donusum", title: "Dönüşüm Geometrisi", color: "#a855f7",
+    summary: "Öteleme ve yansıma (koordinat düzleminde).",
+    intro: "Öteleme, şeklin yönü ve boyutu değişmeden kaydırılmasıdır. Yansıma, şeklin bir doğruya göre aynadaki görüntüsünün alınmasıdır.",
+    rules: [
+      "Öteleme: sağa $+x$, sola $-x$, yukarı $+y$, aşağı $-y$",
+      "$x$ eksenine göre yansıma: $(x, y) \\to (x, -y)$",
+      "$y$ eksenine göre yansıma: $(x, y) \\to (-x, y)$"
+    ],
+    examples: [
+      { q: "$A(2, 3)$ noktası 4 birim sağa, 1 birim aşağı ötelenirse yeni nokta nedir?",
+        steps: ["$x$: $2 + 4 = 6$", "$y$: $3 - 1 = 2$", "Görüntü: $A'(6, 2)$"] },
+      { q: "$B(-1, 4)$ noktasının $x$ eksenine göre yansıması nedir?",
+        steps: ["$x$ eksenine göre yansımada $y$'nin işareti değişir.", "Görüntü: $B'(-1, -4)$"] }
+    ],
+    quiz: [
+      { q: "$(3, -5)$ noktasının $y$ eksenine göre yansıması nedir?", options: ["$(3, 5)$", "$(-3, -5)$", "$(-3, 5)$", "$(5, -3)$"], a: 1, why: "$y$ eksenine göre yansımada $x$'in işareti değişir." },
+      { q: "$(0, 2)$ noktası 3 birim sola ötelenirse yeni nokta nedir?", options: ["$(3, 2)$", "$(0, -1)$", "$(-3, 2)$", "$(0, 5)$"], a: 2, why: "Sola öteleme: $x - 3 = -3$, $y$ değişmez." },
+      { q: "$(4, 1)$ noktası önce $x$ eksenine göre yansıtılıp sonra 2 birim yukarı ötelenirse nereye gelir?", options: ["$(4, 1)$", "$(4, -3)$", "$(-4, 3)$", "$(4, 3)$"], a: 0, why: "Yansıma: $(4, -1)$. 2 birim yukarı: $(4, 1)$." }
+    ]
+  },
+  {
+    id: "cisimler", title: "Geometrik Cisimler", color: "#64748b",
+    summary: "Prizma ve silindirin hacmi, yüzey alanı.",
+    intro: "Dik prizma ve silindirin hacmi, taban alanı ile yüksekliğin çarpımıdır. Silindirin tabanı bir dairedir.",
+    rules: [
+      "Prizma hacmi: $V = \\text{taban alanı} \\cdot h$",
+      "Silindir hacmi: $V = \\pi r^2 h$",
+      "Silindir yanal alanı: $2\\pi r h$ $\\quad$ Toplam yüzey alanı: $2\\pi r^2 + 2\\pi r h$"
+    ],
+    examples: [
+      { q: "Yarıçapı 3 cm, yüksekliği 10 cm olan silindirin hacmi kaç $\\text{cm}^3$'tür? ($\\pi = 3$)",
+        steps: ["$V = \\pi r^2 h = 3 \\cdot 3^2 \\cdot 10$", "$V = 3 \\cdot 9 \\cdot 10 = 270 \\text{ cm}^3$"] },
+      { q: "Taban ayrıtı 4 cm, yüksekliği 5 cm olan kare prizmanın hacmi kaçtır?",
+        steps: ["Taban alanı: $4 \\cdot 4 = 16 \\text{ cm}^2$", "$V = 16 \\cdot 5 = 80 \\text{ cm}^3$"] }
+    ],
+    quiz: [
+      { q: "Bir ayrıtı 3 cm olan küpün hacmi kaçtır?", options: ["9 cm³", "18 cm³", "27 cm³", "54 cm³"], a: 2, why: "$3 \\cdot 3 \\cdot 3 = 27$" },
+      { q: "Yarıçapı 2, yüksekliği 5 olan silindirin hacmi kaçtır? ($\\pi = 3$)", options: ["30", "60", "120", "20"], a: 1, why: "$3 \\cdot 2^2 \\cdot 5 = 60$" },
+      { q: "Boyutları 2, 3 ve 4 cm olan dikdörtgenler prizmasının hacmi kaçtır?", options: ["9 cm³", "12 cm³", "24 cm³", "52 cm³"], a: 2, why: "$2 \\cdot 3 \\cdot 4 = 24$" }
+    ]
+  }
+];
+
+/* --- İlerleme kaydı (tarayıcıda saklanır) --- */
+const KEY = "m8-progress";
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+}
+function saveProgress(p) {
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+}
+let progress = loadProgress();
+
+const app = document.getElementById("app");
+
+function renderMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(app, {
+      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+      throwOnError: false
+    });
+  }
+}
+
+function updateOverall() {
+  const done = TOPICS.filter(t => progress[t.id] === t.quiz.length).length;
+  document.getElementById("overall").textContent = `${done} / ${TOPICS.length} tamamlandı`;
+  return done;
+}
+
+function renderHome() {
+  const done = updateOverall();
+  app.innerHTML = `
+    <div class="hero">
+      <h1>8. Sınıf Matematik</h1>
+      <p>Bir konu seç, anlatımı oku, örnekleri incele ve mini testle kendini dene.</p>
+    </div>
+    <div class="progress"><div style="width:${(done / TOPICS.length) * 100}%"></div></div>
+    <div class="grid">
+      ${TOPICS.map((t, i) => {
+        const best = progress[t.id];
+        const badge = best === undefined
+          ? `<span class="badge">Başlanmadı</span>`
+          : best === t.quiz.length
+            ? `<span class="badge done">✓ Tam puan</span>`
+            : `<span class="badge">En iyi: ${best}/${t.quiz.length}</span>`;
+        return `
+          <a class="topic-card" href="#${t.id}" style="--c:${t.color}">
+            <div class="num">ÜNİTE ${i + 1}</div>
+            <h3>${t.title}</h3>
+            <p>${t.summary}</p>
+            ${badge}
+          </a>`;
+      }).join("")}
+    </div>`;
+  renderMath();
+  window.scrollTo(0, 0);
+}
+
+function renderTopic(t) {
+  updateOverall();
+  const i = TOPICS.indexOf(t);
+  const prev = TOPICS[i - 1], next = TOPICS[i + 1];
+  app.style.setProperty("--c", t.color);
+  app.innerHTML = `
+    <a class="back" href="#">← Tüm konular</a>
+    <div class="topic-head">
+      <h1>${t.title}</h1>
+      <p>${t.summary}</p>
+    </div>
+
+    <section class="box">
+      <h2>📘 Konu Anlatımı</h2>
+      <p>${t.intro}</p>
+    </section>
+
+    <section class="box">
+      <h2>📌 Kurallar</h2>
+      ${t.rules.map(r => `<div class="rule">${r}</div>`).join("")}
+    </section>
+
+    <section class="box">
+      <h2>✏️ Çözümlü Örnekler</h2>
+      ${t.examples.map((e, k) => `
+        <div class="example">
+          <div class="q">Örnek ${k + 1}: ${e.q}</div>
+          <button class="btn" data-toggle="${k}">Çözümü göster</button>
+          <ol class="steps" id="steps-${k}">${e.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+        </div>`).join("")}
+    </section>
+
+    <section class="box">
+      <h2>🎯 Mini Test</h2>
+      ${t.quiz.map((q, k) => `
+        <div class="question" data-q="${k}">
+          <div class="q">${k + 1}. ${q.q}</div>
+          <div class="options">
+            ${q.options.map((o, j) => `<button class="opt" data-q="${k}" data-o="${j}">${String.fromCharCode(65 + j)}) ${o}</button>`).join("")}
+          </div>
+          <div class="why" id="why-${k}">💡 ${q.why}</div>
+        </div>`).join("")}
+      <div class="score" id="score"></div>
+      <button class="btn" id="reset">Testi sıfırla</button>
+    </section>
+
+    <div class="nav-row">
+      ${prev ? `<a class="btn" href="#${prev.id}">← ${prev.title}</a>` : "<span></span>"}
+      ${next ? `<a class="btn primary" href="#${next.id}">${next.title} →</a>` : `<a class="btn primary" href="#">Tüm konular</a>`}
+    </div>`;
+
+  app.querySelectorAll("[data-toggle]").forEach(b => {
+    b.onclick = () => {
+      const el = document.getElementById("steps-" + b.dataset.toggle);
+      el.classList.toggle("open");
+      b.textContent = el.classList.contains("open") ? "Çözümü gizle" : "Çözümü göster";
+    };
+  });
+
+  let answered = 0, correct = 0;
+  app.querySelectorAll(".opt").forEach(btn => {
+    btn.onclick = () => {
+      const qi = +btn.dataset.q, oi = +btn.dataset.o;
+      const q = t.quiz[qi];
+      const all = app.querySelectorAll(`.opt[data-q="${qi}"]`);
+      all.forEach(b => b.disabled = true);
+      all[q.a].classList.add("correct");
+      if (oi === q.a) correct++; else btn.classList.add("wrong");
+      document.getElementById("why-" + qi).classList.add("show");
+      answered++;
+      if (answered === t.quiz.length) {
+        const msg = correct === t.quiz.length ? "Harika, tam puan! 🎉" : correct >= t.quiz.length / 2 ? "İyi gidiyorsun, yanlışlarına bir göz at." : "Konu anlatımını tekrar okuyup yeniden dene.";
+        document.getElementById("score").textContent = `Sonuç: ${correct} / ${t.quiz.length} — ${msg}`;
+        if (progress[t.id] === undefined || correct > progress[t.id]) {
+          progress[t.id] = correct;
+          saveProgress(progress);
+          updateOverall();
+        }
+      }
+    };
+  });
+
+  document.getElementById("reset").onclick = () => renderTopic(t);
+  renderMath();
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  const t = TOPICS.find(x => x.id === id);
+  t ? renderTopic(t) : renderHome();
+}
+
+window.addEventListener("hashchange", route);
+window.addEventListener("DOMContentLoaded", route);
+</script>
+</body>
+</html>
